@@ -112,6 +112,8 @@ test('character changes clear unavailable artwork and preserve legacy portrait U
   updateSkippyChatBackground(personalities.find(personality => personality.name === 'benson')!);
   expect(heading.style.backgroundImage).toBe("url('/host-portraits/benson.jpg')");
   updateSkippyChatBackground(personalities.find(personality => personality.name === 'twiki')!);
+  expect(heading.style.backgroundImage).toBe("url('/host-portraits/twiki-character-v1.jpg')");
+  updateSkippyChatBackground({name:'unavailable', portrait:null});
   expect(heading.style.backgroundImage).toBe('none');
   updateSkippyChatBackground({name:'doctordoom'});
   expect(heading.style.backgroundImage).toContain('/gpt_personalities/doctordoom.png');
