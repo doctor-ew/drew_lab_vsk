@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171b20">
+  <base href="/toonwriter/">
+  <link rel="prefetch" href="desktop/scene.js" as="script">
+  <link rel="prefetch" href="desktop/meta.json" as="fetch">
+  <title>Toonwriter — DoctorEw's archive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="canvas.js" defer></script>
+  <script src="rendering.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">DOCTOREW<span> / THE ARCHIVE</span></a><span class="edition">EST. 2006 · RESTORED FOR THE WEB</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">FROM THE DESK OF ANDREW SCHILLINGER</p><h1>Toonwriter<span>.</span></h1></div><p class="intro">A little dynamite.<br>A lot of unfinished business.</p></div>
+    <nav aria-label="Choose a restored version">
+      <a href="?version=tnt" data-version="tnt"><span>01</span> TNT <small>Flash 8</small></a>
+      <a href="?version=tnt_MX2004" data-version="tnt_MX2004"><span>02</span> TNT <small>MX 2004</small></a>
+      <a href="?version=desktop" data-version="desktop"><span>03</span> The desktop <small>Interactive</small></a>
+    </nav>
+    <section class="viewer" aria-label="Animation player">
+      <div class="stage"><canvas id="myCanvas" width="550" height="400" aria-label="Restored Toonwriter animation">The animation requires Canvas support.</canvas><p id="loading" role="status">Unpacking the desk…</p></div>
+      <div class="controls"><button id="play" disabled>Play</button><button id="replay" disabled aria-label="Replay from the beginning">↺ Replay</button><button id="new-ball" hidden disabled>＋ New ball</button><label class="scrubber"><span class="sr-only">Animation position</span><input id="seek" type="range" min="0" max="215" value="0" disabled></label><output id="time">0:00 / 0:07</output><button id="sound" aria-pressed="false" disabled>Sound off</button><button id="fullscreen" aria-label="Enter fullscreen">⛶</button></div>
+    </section>
+    <div class="caption"><p id="description">Follow the fuse. The interactive desktop opens after the explosion.</p><span id="format">550 × 400 · 30 FPS</span></div>
+    <p id="desktop-note" hidden>Drag the notes, paper, pencils, and ball. A fresh ball drops in when one leaves the stage, or use New ball to replace it anytime. Replay starts the TNT intro again. Keyboard: Tab to an object, then arrow keys to move it. The missing original wood background is represented by a plain desk color.</p>
+    <div id="objects" aria-label="Desktop objects"></div>
+    <details><summary>About this restoration</summary><p>Original artwork and animation frames extracted from the supplied SWFs and rendered with native HTML Canvas and JavaScript. No Flash player or emulator is used. Sound cues and timeline stops were restored from the original file data. The desktop's dragging and ball physics were ported from its ActionScript; its missing external background and unavailable historical links are not represented as recovered content.</p><p>Artwork: Andrew Schillinger. Canvas export support: JPEXS Free Flash Decompiler. <a href="https://github.com/jindrapetrik/jpexs-decompiler">JPEXS project</a>.</p></details>
+  </main>
+  <footer><span>A SMALL PIECE OF THE OLD INTERNET.</span><a href="/">Back to the lab ↗</a></footer>
+</body>
+</html>
