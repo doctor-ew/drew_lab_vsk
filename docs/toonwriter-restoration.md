@@ -29,12 +29,22 @@ Three.js, external CDN, or build step is needed at runtime.
 
 ## Recovered behavior and limits
 
-- TNT variants: 550 x 400, 30 fps, 216 frames. Preserve their differing sound
-  triggers and original frame-216 stop. Play, pause, replay, scrub, and opt-in
-  audio controls are native JavaScript. Seeking is silent; replay starts all cues.
+- TNT variants: 550 x 400, 30 fps, 216 frames, with their differing sound triggers.
+  TNT auto-plays muted and transitions to the interactive desktop at the end.
+  Replay restarts the selected TNT intro; Flash 8 is the default. Play, pause,
+  scrub, and opt-in audio controls are native JavaScript. Seeking is silent.
 - Desktop: original 1024 x 768 stage, dynamically attached sprite 70, parent
   stop at frame 65 and nested menu stop at frame 74. Native dragging supports
   paper, notes, pencils, and ball, including touch and keyboard movement.
+- The desktop is revealed immediately after TNT, with its entrance completed.
+  Direct desktop links also open the completed stage. Each scene switch clears
+  its physics timer, pointer listeners, and canvas before loading the next
+  scene's drawing functions, so repeated Replay does not stack handlers.
+- The original single-ball stage boundary bounce is intentionally replaced:
+  balls can leave the stage and are automatically replaced at the original
+  spawn point. New ball replaces the current ball and clears its velocity while
+  retaining the positions of the desk objects. This is single-ball replacement,
+  not simultaneous multi-ball spawning.
 - Ball physics uses source gravity 0.9 and bounce -0.85; collision geometry is a
   web approximation of the ActionScript bounds-based logic.
 - `homePage.swf` loads `flashImages/desktop.png` externally. It was not supplied,
