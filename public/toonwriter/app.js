@@ -86,6 +86,7 @@
   function installDesktop(){
     const original=window.place;
     const bounds={sprite19:[-6940,-7620,6940,7620],sprite23:[-1860,-2560,1860,2560],sprite26:[-1570,-1000,1570,1000],sprite16:[-198,-198,198,198],sprite69:[-1917,-110,1919,110]};
+    cacheDesktopSymbols(bounds);
     window.place=function(obj,c,context,matrix,color,blend,frame,ratio,time){
       if(obj==='sprite65')frame=Math.min(state.frame,73);
       let key=obj==='sprite69'?`pencil${pencilIndex++}`:obj;
@@ -102,7 +103,7 @@
     };
     const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
     canvas.addEventListener('pointerdown',e=>{const p=point(e);const hit=[...handles].reverse().find(h=>p.x>=h.x&&p.x<=h.right&&p.y>=h.y&&p.y<=h.bottom);if(!hit)return;pause();dragging={key:hit.key,p};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';e.preventDefault();});
-    canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=point(e),o=offsets.get(dragging.key)||{x:0,y:0};velocity={x:p.x-dragging.p.x,y:p.y-dragging.p.y};o.x+=velocity.x;o.y+=velocity.y;offsets.set(dragging.key,o);dragging.p=p;draw();});
+    canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=point(e),o=offsets.get(dragging.key)||{x:0,y:0};const dx=p.x-dragging.p.x,dy=p.y-dragging.p.y;if(dragging.key===ballKey)velocity={x:dx,y:dy};o.x+=dx;o.y+=dy;offsets.set(dragging.key,o);dragging.p=p;draw();});
     const release=()=>{dragging=null;canvas.style.cursor='grab';};
     canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
     const names={sprite19:'Script paper',sprite23:'To-do note',sprite26:'Name note',sprite16:'Ball',pencil0:'Pencil 1',pencil1:'Pencil 2',pencil2:'Pencil 3',pencil3:'Pencil 4',pencil4:'Pencil 5'};

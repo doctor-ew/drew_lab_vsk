@@ -45,6 +45,13 @@ Three.js, external CDN, or build step is needed at runtime.
 - Historical art/resume/sample navigation is not recreated as working links.
 - Original vector paths and embedded raster art are retained. Low-resolution
   raster images retain their original resolution when the stage is enlarged.
+- Performance: the raw exporter repeatedly scanned full-stage pixels for shadows.
+  Measured desktop redraw was 250.1 ms (7 samples in a 1.5-second window).
+  `rendering.js` caches immutable color transforms and desktop symbol rasters,
+  and uses native Canvas outer shadows. After optimization, mean redraw was
+  2.7 ms (46 samples; maximum 5 ms) in the same Chrome session. This is a local
+  sample, not a cross-device benchmark. Native shadow softness can differ from
+  Flash's repeated box blur; inner/knockout filters retain the original path.
 
 ## Verification
 
