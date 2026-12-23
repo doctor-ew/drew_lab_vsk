@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santana Tracker | Christmas Eve</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#010503;color:#83ff97;min-height:100svh;display:grid;place-items:center;font-family:"Courier New",monospace}
+main{width:min(100%,1100px);position:relative;background:#020b05;box-shadow:0 0 90px #35ff6410}
+svg{display:block;width:100%;height:auto}
+text{fill:currentColor}
+.struct{stroke:#70ff89;stroke-width:3.4;fill:none;filter:url(#glow)}
+.furniture{fill:none;stroke:#39b55c;stroke-width:1.45;stroke-linejoin:round}
+.room{font-size:14px;font-weight:bold;letter-spacing:1.5px;text-anchor:middle;paint-order:stroke;stroke:#031108;stroke-width:5}
+.small{font-size:10px;letter-spacing:1.65px;fill:#50ce70}
+main:after{content:"";inset:0;position:absolute;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px)}
+footer{display:flex;align-items:center;gap:1.3em;padding:1.45% 3.5%;border-top:1px solid #24743c;font-size:clamp(11px,1.55vw,17px);background:#041308}
+#status{flex:1;display:flex;align-items:center;gap:.85em;font-size:1.15em;font-weight:bold}
+#status:before{content:'';width:.62em;height:.62em;background:#ff3437;border-radius:50%;box-shadow:0 0 .7em red}
+button{font:inherit;font-weight:bold;color:inherit;border:1px solid #409e55;background:none;padding:.55em .9em;cursor:pointer;letter-spacing:.07em}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#87ffa1;color:#020803}
+@media(max-width:570px){footer{gap:8px;padding:12px 10px}button{min-height:40px;padding:5px 8px}.room{font-size:17px}.small{letter-spacing:.5px}#status{gap:.45em}}
+#detail{font-size:.78em;letter-spacing:.08em;color:#68d981;display:block;margin-top:.18em}
+#next:disabled{opacity:.55;cursor:default}
+#targets circle{fill:transparent;cursor:pointer;outline:none}
+#targets circle:hover,#targets circle:focus-visible{stroke:#8dff9c;stroke-dasharray:3 3}
+#door{stroke-dasharray:2 3;opacity:.48}
+</style></head>
+<body><main>
+<svg viewBox="0 0 800 440" role="group" aria-label="Fictional house floor plan with a red room indicator. See current room below.">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#124120" stroke-width=".65"/></pattern>
+<pattern id="scale" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v10m5-10v4m5-4v4m5-4v4" stroke="#3d9b54" fill="none"/></pattern>
+<radialGradient id="ground"><stop stop-color="#0a3617"/><stop offset="1" stop-color="#020904"/></radialGradient>
+<radialGradient id="signal"><stop stop-color="#ff412c"/><stop offset=".32" stop-color="#ff1c21" stop-opacity=".65"/><stop offset="1" stop-color="#ff0011" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="plant"><circle r="14"/><path d="M0 0Q-14-6-6-10Q0-9 0 0Q4-16 10-7Q11-2 0 0Q15 2 8 9Q2 10 0 0Q-2 16-10 6Q-11 0 0 0"/></g>
+<path id="door" d="M0 0V-34A34 34 0 0 1 34 0"/>
+<g id="chair"><rect x="-12" y="-12" width="24" height="24" rx="5"/><path d="M-12 7H12"/></g>
+</defs>
+<rect width="800" height="440" fill="url(#ground)"/>
+<rect y="69" width="800" height="371" fill="url(#grid)"/>
+<g stroke="#278345" fill="none" opacity=".46" transform="translate(400 254)">
+<circle r="84"/><circle r="168"/><circle r="252"/><circle r="336"/>
+<path d="M-400 0H400M0-185V186M-185-185L185 185M-185 185L185-185" stroke-dasharray="5 5"/>
+</g>
+<rect width="800" height="69" fill="#030d06"/>
+<g transform="translate(46 34)" stroke="currentColor" fill="none">
+<circle r="20"/><circle r="12"/><path d="M-24 0H24M0-24V24M0 0L15-14" /><circle cx="8" cy="-8" r="2.8" fill="currentColor"/>
+</g>
+<text x="82" y="45" font-family="Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-1" filter="url(#glow)">SANTANA TRACKER</text>
+<text x="773" y="27" text-anchor="end" class="small">LAS VEGAS, NV  /  DEC 24</text>
+<text id="clock" x="773" y="50" text-anchor="end" font-size="19" font-weight="bold" letter-spacing="2">20:00:00 PST</text>
+<path d="M0 69H800" stroke="#297844"/>
+<rect x="20" y="72" width="760" height="12" fill="url(#scale)"/>
+<g fill="none" stroke="#60dc76" stroke-width="2"><path d="M24 118V98H44M756 98H776V118M24 389V409H44M756 409H776V389"/></g>
+<text class="small" transform="translate(41 304) rotate(-90)">FLOOR PLAN  /  01</text>
+<g transform="translate(755 239)" fill="#61e277"><path d="M0-12L-6 8L0 4L6 8Z"/><text x="0" y="25" text-anchor="middle" font-size="13">N</text></g>
+<!-- Floor, walls and door swings -->
+<path fill="#021108" fill-opacity=".83" d="M100 108H694V399H100Z"/>
+<path class="struct" d="M100 108H694V399H486M452 399H100V108M100 240H285M319 240H365V108M453 108V194M453 228V259H694M510 259V305M510 339V399"/>
+<g class="furniture">
+<use href="#door" transform="translate(285 240)"/><use href="#door" transform="translate(453 194) rotate(90)"/><use href="#door" transform="translate(510 305) rotate(90)"/><use href="#door" transform="translate(452 399)"/>
+<!-- Glazing -->
+<path stroke="#051007" stroke-width="6" d="M168 108H245M540 108H623M100 282V348M231 399H315M694 163V215"/>
+<path d="M168 105H245V111H168ZM540 105H623V111H540ZM97 282H103V348H97ZM231 396H315V402H231ZM691 163H697V215H691Z"/>
+<!-- Kitchen cabinets, range, sink, breakfast counter -->
+<path d="M107 115H357V144H136V232H107ZM136 115V144M173 115V144M240 115V144M288 115V144M107 180H136M107 206H136"/>
+<rect x="186" y="119" width="41" height="20" rx="4"/><path d="M206 119V139M203 116V125H210"/>
+<circle cx="262" cy="124" r="5"/><circle cx="277" cy="124" r="5"/><circle cx="262" cy="136" r="5"/><circle cx="277" cy="136" r="5"/>
+<rect x="163" y="205" width="96" height="22" rx="3"/><circle cx="180" cy="197" r="7"/><circle cx="211" cy="197" r="7"/><circle cx="242" cy="197" r="7"/>
+<!-- Hinged refrigerator -->
+<rect x="309" y="115" width="48" height="30" fill="#081d0d"/>
+<g id="cold" opacity="0" stroke="#afffd0"><path d="M312 119H354V142H312ZM312 134H354M321 133V140M326 133V140M346 121V128"/></g>
+<text x="333" y="131" stroke="none" font-size="9" text-anchor="middle">FRIDGE</text>
+<g id="fridgeDoor" stroke="#90ff9e" stroke-width="2.5"><path d="M357 145H309M314 145V149H325V145"/></g>
+<!-- Lounge -->
+<rect x="134" y="279" width="155" height="102" rx="3" stroke-dasharray="3 4" opacity=".5"/>
+<path d="M117 263H235V293H149V354H117Z M126 263V346H149M126 272H235M149 272V293M177 272V293M205 272V293M126 321H149"/>
+<rect x="169" y="310" width="67" height="32" rx="7"/><rect x="180" y="318" width="16" height="13" transform="rotate(-12 188 324)"/>
+<path d="M159 375H249V391H159ZM170 382H239" />
+<use href="#plant" x="123" y="376"/><use href="#plant" x="422" y="375"/>
+<use href="#chair" transform="translate(397 280) rotate(-130) scale(1.4)"/>
+<use href="#chair" transform="translate(398 330) rotate(-50) scale(1.4)"/>
+<!-- Bedroom -->
+<rect x="579" y="117" width="91" height="111" rx="3"/><rect x="586" y="124" width="34" height="20" rx="4"/><rect x="628" y="124" width="34" height="20" rx="4"/>
+<path d="M579 151H670M579 160H670M464 116H551V140H464ZM507 116V140"/>
+<rect x="551" y="117" width="22" height="26"/><circle cx="562" cy="130" r="6"/>
+<use href="#plant" x="674" y="240"/>
+<!-- Bathroom -->
+<rect x="644" y="267" width="42" height="123"/><rect x="649" y="272" width="32" height="113" rx="15"/><circle cx="665" cy="283" r="3"/>
+<rect x="519" y="267" width="61" height="27"/><ellipse cx="549" cy="280" rx="15" ry="9"/>
+<rect x="598" y="267" width="28" height="9" rx="2"/><ellipse cx="612" cy="288" rx="11" ry="12"/>
+<path d="M519 368H564V390H519ZM541 368V390"/>
+<path d="M648 274L657 284M654 288L661 281M659 290l3 4m2-9 3 4"/>
+<g id="water" stroke="#a7ffef" stroke-width="2" opacity="0" stroke-dasharray="3 6">
+<path d="M657 291L655 317M661 288L667 318M665 286L678 312"/></g>
+<!-- Hall closet and entry -->
+<path d="M373 116H444V141H373ZM408 116V141M382 148H436M382 153H436M450 380H489V391H450Z"/>
+</g>
+<g class="room">
+<text x="219" y="176">KITCHEN</text>
+<text x="319" y="361">LIVING ROOM</text>
+<text x="516" y="238">BEDROOM</text>
+<text x="579" y="354">BATHROOM</text>
+</g>
+<g id="marker" transform="translate(217 283)">
+<circle r="23" fill="url(#signal)"/><circle r="8" fill="#ff2929" stroke="#ff7661" stroke-width="1.3"/>
+</g>
+<g id="targets"></g>
+<text x="24" y="430" class="small">SIMULATION  /  FICTIONAL RESIDENCE</text>
+<text x="776" y="430" text-anchor="end" class="small" id="mode">AUTO</text>
+</svg>
+<footer><div id="status" aria-live="polite"><span><span id="location">LIVING ROOM</span><span id="detail">COUCH</span></span></div><button id="hold" aria-pressed="false">HOLD</button><button id="next">NEXT ROOM ›</button></footer>
+</main>
+<script>
+'use strict';
+// Each point connects to its parent through a clear stretch of floor.
+// The shared paths run through the centers of the three open doors.
+const points={
+  lounge:[302,278], sofaEdge:[252,298,'lounge'], couch:[217,283,'sofaEdge'],
+  seats:[357,300,'lounge'], chair:[397,280,'seats'], armchair:[398,330,'seats'],
+  kitchenDoor:[302,240,'lounge'], kitchenEntry:[302,206,'kitchenDoor'],
+  fridge:[322,166,'kitchenEntry'], sinkEdge:[274,159,'kitchenEntry'], sink:[206,159,'sinkEdge'],
+  passage:[347,254,'lounge'], corridor:[401,249,'passage'], hall:[433,251,'corridor'],
+  bedEntry:[429,211,'hall'], bedroomDoor:[453,211,'bedEntry'], bedside:[546,193,'bedroomDoor'], bed:[611,184,'bedside'],
+  hallExit:[435,278,'hall'], bend:[471,278,'hallExit'], bathEntry:[473,322,'bend'], bathDoor:[510,322,'bathEntry'],
+  vanity:[549,320,'bathDoor'], front:[612,319,'vanity'], toilet:[612,288,'front'],
+  tubEdge:[630,333,'front'], tub:[665,333,'tubEdge'], shower:[665,306,'tub']
+};
+// Room, activity, minimum and maximum dwell in seconds.
+const stops={
+  couch:['Living room','Couch',24,50],chair:['Living room','Chair',16,30],
+  armchair:['Living room','Armchair',16,30],fridge:['Kitchen','Fridge',10,18],
+  sink:['Kitchen','Kitchen sink',12,22],bed:['Bedroom','Bed',20,45],
+  front:['Bathroom','By toilet',10,16],toilet:['Bathroom','On toilet',14,26],
+  shower:['Bathroom','Shower',20,35]
+};
+const id=k=>document.getElementById(k);
+function ancestry(key){
+  const chain=[];
+  while(key){chain.push(key);key=points[key][2]}
+  return chain;
+}
+function route(from,to){
+  const a=ancestry(from), b=ancestry(to);
+  const common=a.find(k=>b.includes(k));
+  return a.slice(0,a.indexOf(common)+1).concat(b.slice(0,b.indexOf(common)).reverse());
+}
+const speed=60;
+let current='couch', target=null, path=[], distance=0, held=false, elapsed=0, wait=24;
+let door=0, lastTime=null, lastSecond=-1;
+const visits={};
+function pick(){
+  const options=Object.keys(stops).filter(k=>stops[k][0]!==stops[current][0]);
+  const least=Math.min(...options.map(k=>visits[k]||0));
+  const pool=options.filter(k=>(visits[k]||0)===least);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+visits.couch=1;
+function go(k){
+  if(target || k===current)return;
+  if(held) pause();
+  target=k;
+  path=route(current,k);
+  distance=0;
+  id('next').disabled=true;
+  id('mode').textContent='IN TRANSIT';
+  id('detail').textContent='TO '+stops[k][1].toUpperCase();
+}
+function pause(){
+  held=!held;
+  id('hold').textContent=held?'RESUME':'HOLD';
+  id('hold').setAttribute('aria-pressed',String(held));
+  id('mode').textContent=held?'HELD':target?'IN TRANSIT':'AUTO';
+}
+function arrive(){
+  current=target; target=null;
+  visits[current]=(visits[current]||0)+1;
+  const [room,activity,min,max]=stops[current];
+  wait=min+Math.random()*(max-min);
+  id('location').textContent=room.toUpperCase();
+  id('detail').textContent=activity.toUpperCase();
+  id('mode').textContent='AUTO';
+  id('next').disabled=false;
+}
+function walk(dt){
+  distance+=speed*dt;
+  while(path.length>1){
+    const [x,y]=points[path[0]], [u,v]=points[path[1]];
+    const length=Math.hypot(u-x,v-y);
+    if(distance>=length){
+      distance-=length;
+      path.shift();
+      if(path.length===1){
+        id('marker').setAttribute('transform','translate('+u+' '+v+')');
+        arrive();
+      }
+      continue;
+    }
+    const t=distance/length, px=x+(u-x)*t, py=y+(v-y)*t;
+    id('marker').setAttribute('transform','translate('+px+' '+py+')');
+    const room=px>510&&py>259?'BATHROOM':px>453&&py<259?'BEDROOM':
+      px<365&&py<240?'KITCHEN':px>=365&&py<263||px>=435?'HALLWAY':'LIVING ROOM';
+    if(id('location').textContent!==room)id('location').textContent=room;
+    break;
+  }
+}
+function tick(dt){
+  if(held)return;
+  elapsed+=dt;
+  if(Math.floor(elapsed)!==lastSecond){
+    lastSecond=Math.floor(elapsed);
+    id('clock').textContent=new Date((72000+lastSecond)*1000).toISOString().slice(11,19)+' PST';
+  }
+  if(!target && (wait-=dt)<=0) go(pick());
+  const opening=current==='fridge'&&!target;
+  const angle=Math.max(0,Math.min(1,door+(opening?1:-1)*dt*1.5));
+  if(door!==angle){
+    door=angle;
+    id('fridgeDoor').setAttribute('transform','rotate('+(-85*door*door*(3-2*door))+' 357 145)');
+    id('cold').setAttribute('opacity',door);
+  }
+  const running=current==='shower'&&!target;
+  if(running || id('water').getAttribute('opacity')==='1'){
+    id('water').setAttribute('opacity',running?'1':'0');
+    id('water').setAttribute('stroke-dashoffset',-elapsed*32);
+  }
+  if(target && !door)walk(dt);
+}
+function frame(now){
+  if(lastTime!==null)tick(Math.min(.08,(now-lastTime)/1000));
+  lastTime=now;
+  requestAnimationFrame(frame);
+}
+id('hold').onclick=pause;
+id('next').onclick=()=>go(pick());
+// Choose a particular stop by tapping the object on the map.
+for(const k of Object.keys(stops)){
+  const [x,y]=({fridge:[332,132],sink:[206,130]})[k]||points[k], ns='http://www.w3.org/2000/svg';
+  const hit=document.createElementNS(ns,'circle'), title=document.createElementNS(ns,'title');
+  title.textContent='Go to '+stops[k][1];
+  hit.append(title);
+  for(const [attr,value] of Object.entries({cx:x,cy:y,r:16,role:'button',tabindex:0,'aria-label':title.textContent}))hit.setAttribute(attr,value);
+  hit.onclick=()=>go(k);
+  hit.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k)}};
+  id('targets').append(hit);
+}
+requestAnimationFrame(frame);
+</script></body></html>
