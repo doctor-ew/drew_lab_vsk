@@ -1,0 +1,76 @@
+name: Santana Tracker
+on:
+  push:
+    branches: [main]
+    paths: ['public/as/santana/index.html', '.github/workflows/santana.yml']
+  pull_request:
+    paths: ['public/as/santana/index.html', '.github/workflows/santana.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the standalone tracker
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const html = require('node:fs').readFileSync('public/as/santana/index.html','utf8');
+          assert.match(html, /id="marker"/);
+          const source = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+          new (require('node:vm').Script)(source);
+          JS
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency: doctorew-santana
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: us-east-1
+      ROLE: ${{ vars.SANTANA_DEPLOY_ROLE_ARN }}
+      FILE: public/as/santana/index.html
+      DISTRIBUTION: E249RTOPQ86NDO
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Authenticate with the tracker role
+        if: env.ROLE != ''
+        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
+        with:
+          role-to-assume: ${{ env.ROLE }}
+          aws-region: us-east-1
+          allowed-account-ids: '432230020714'
+      - name: Use existing repository deployment credentials if configured
+        if: env.ROLE == ''
+        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+          allowed-account-ids: '432230020714'
+      - name: Publish only the tracker
+        run: |
+          test "$(aws sts get-caller-identity --query Account --output text)" = 432230020714
+          aws s3api put-object --bucket doctorew.com --expected-bucket-owner 432230020714 \
+            --key as/santana/index.html --body "$FILE" --content-type 'text/html; charset=utf-8' --cache-control no-cache
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" \
+            --paths '/as/santana' '/as/santana/' '/as/santana/index.html' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$invalidation"
+      - name: Verify both public URLs
+        run: |
+          for url in https://doctorew.com/as/santana https://doctorew.com/as/santana/; do
+            curl --retry 3 --max-time 30 -fsSL "$url" -o "$RUNNER_TEMP/live.html"
+            cmp "$FILE" "$RUNNER_TEMP/live.html"
+          done
